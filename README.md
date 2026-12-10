@@ -154,6 +154,22 @@ tools/ (workspace)        ← JDK 17 + OpenRocket-24.12.jar + headless ড্র
 - হেডলেস রান: `tools/RunHeadless.java` / `DumpSim.java` দেখুন (Guice injector + RSE
   রেজিস্ট্রেশন প্যাটার্নসহ)।
 
+## ফাইল খোলার সময় ওয়ার্নিং (OpenRocket 24.12)
+
+OpenRocket 24.12-তে `.ork` খুললে কয়েকটা ওয়ার্নিং দেখতে পাবে — প্রত্যেকটার ব্যাখ্যা:
+
+| ওয়ার্নিং | মানে | করণীয় |
+|---|---|---|
+| `No motor with designation 'Q7900-P'/'P6300-P' found` | 24.12 এমবেডেড থ্রাস্টকার্ভ পড়তে পারে না (26.11+ ফিচার) | **Tools → Thrust curves → Import** দিয়ে `motor/Q7900-P.rse` ও `motor/P6300-P.rse` ইম্পোর্ট করুন, তারপর ফাইল আবার খুলুন — মোটর অটো-বাইন্ড হবে |
+| `Unsupported document version 1.11` | ফাইলটা নতুন v1.11 ফরম্যাটে (26.11 স্ট্যান্ডার্ড), 24.12 তবু পড়ে নেয় | কিছু করা লাগে না — benign |
+| `Simulation status unknown/assuming outdated` বা outdated দেখালে | ফাইলে প্রি-কম্পিউটেড ফ্লাইট ডেটা রাখা হয়নি | সিমুলেশন একবার রান করুন |
+| `Body calculations may not be entirely accurate at supersonic speeds` | M5 অঞ্চলে OR-এর এরো মডেলের পরিচিত সীমাবদ্ধতা | স্বাভাবিক — সেনসিটিভিটি ব্যান্ডে ধরা আছে |
+
+*নোট: প্যারাসুট লাইন-ম্যাটেরিয়াল ট্যাগ (`<linematerial>`) ও Mass Component-এর অসমর্থিত
+`length` প্যারামিটার 24.12-কম্প্যাটিবল করে ফিক্স করা হয়েছে — পুরনো বিল্ডে এই দুটো
+ওয়ার্নিং থাকলে নতুন `.ork` ব্যবহার করুন। মোটর ইম্পোর্টের পর ওয়ার্নিং সংখ্যা মাত্র ১টা
+(ভার্সন) হয়ে যায় — হেডলেস টেস্টে যাচাইকৃত।*
+
 ## জানা সীমাবদ্ধতা
 
 1. OR ওয়ার্নিং: "Body calculations may not be entirely accurate at supersonic speeds" —
