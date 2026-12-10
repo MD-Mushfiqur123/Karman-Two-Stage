@@ -1,0 +1,7 @@
+GOFAST BENCHMARK (design/gofast.py)
+calibrated Cd multiplier k=1.05 reproduces apogee 115.9 km vs real 116 km
+sim burnout 9.1 km @ M5.05 vs real 14.9 km @ M5.0
+
+NOTE: our two-stage design was verified directly in OpenRocket 24.12
+(which has its own drag model); this calibration validates the quick
+python sim only as a sanity tool, not as the reference.

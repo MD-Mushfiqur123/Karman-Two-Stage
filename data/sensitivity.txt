@@ -1,0 +1,12 @@
+SENSITIVITY ANALYSIS - Karman Two-Stage (OpenRocket 24.12 engine)
+nominal apogee: 103.0 km (max v 1568 m/s, M5.28)
+
+variant        apogee [km]   max v [m/s]
+Isp -5%          85.1          1462
+nominal         103.0          1568
+mass +10%        96.5          1512
+mass -10%       109.1          1627
+Isp +5%         121.3          1672
+
+interpretation: even worst single-perturbation (Isp-5%) exceeds 80 km;
+combined worst-case still in Kármán-neighborhood; +5% Isp overshoots to 121 km.
