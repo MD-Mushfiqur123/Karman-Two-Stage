@@ -1,0 +1,31 @@
+MOTOR GRAIN DESIGN (BATES APCP, rho=1750 kg/m3, C*=1500 m/s)
+
+--- Booster Q7900-P: 55.0 kg APCP, 16.00 s, Isp=235 s
+    chamber ID 178 mm, grain OD 174 mm, 3 x BATES Lg=483 mm (total 1450 mm)
+    core dia 52 mm, web 61.1 mm, fill 91 % of available volume
+    required avg burn rate r = web/burn = 3.82 mm/s (slow-burn APCP)
+    mdot(mid) = rho*r*Ab = 3.99 kg/s -> At 10.88 cm^2 (throat dia 37.2 mm) @ Pc=5.5 MPa
+    Kn: initial 336, mid 548, end 728  (typical APCP: 300-800; tail-heavy -> consider tapered/finocyl core)
+    thrust progression (Kn_i->Kn_f): 0.61x -> 1.33x of mid
+    nozzle launch ~6.4 km: eps ~ 17.3, exit dia 155 mm
+    nozzle ~15 km: eps ~ 49.0, exit dia 261 mm
+    total impulse 126.8 kN-s -> class Q; avg thrust 7.92 kN
+
+--- Sustainer P6300-P: 25.0 kg APCP, 9.38 s, Isp=240 s
+    chamber ID 132 mm, grain OD 128 mm, 3 x BATES Lg=467 mm (total 1400 mm)
+    core dia 58 mm, web 34.9 mm, fill 79 % of available volume
+    required avg burn rate r = web/burn = 3.72 mm/s (slow-burn APCP)
+    mdot(mid) = rho*r*Ab = 2.90 kg/s -> At 7.92 cm^2 (throat dia 31.8 mm) @ Pc=5.5 MPa
+    Kn: initial 401, mid 563, end 711  (typical APCP: 300-800; tail-heavy -> consider tapered/finocyl core)
+    thrust progression (Kn_i->Kn_f): 0.71x -> 1.26x of mid
+    nozzle launch ~6.4 km: eps ~ 17.3, exit dia 132 mm
+    nozzle ~15 km: eps ~ 49.0, exit dia 222 mm
+    total impulse 58.8 kN-s -> class P; avg thrust 6.28 kN
+
+NOTE: Kn tail-heaviness is typical of long high-load BATES grains;
+mitigations: tapered/finocyl core, or accept tail Kn with fast propellant.
+Chamber pressure 5.5 MPa is conservative for amateur composite hardware
+(commercial 98-150 mm hardware: 5-7 MPa). Wall stress check:
+
+  booster chamber: hoop stress sigma=140 MPa (CFRP allowable ~600 MPa -> SF 4.3)
+  sustainer chamber: hoop stress sigma=121 MPa (CFRP allowable ~600 MPa -> SF 5.0)

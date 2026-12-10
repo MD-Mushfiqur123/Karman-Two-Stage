@@ -1,0 +1,15 @@
+<engine-database>
+ <engine-list>
+  <engine mfg="Karmann Rocketry" code="Q7900-P" Type="reloadable" dia="185.0" len="1650.0" initWt="61000.0" propWt="55000.0" delays="1000" auto-calc-mass="0" auto-calc-cg="0">
+   <comments>Custom solid motor design study for Karman-line two-stage sounding rocket. Isp 235 s, total impulse 126.8 kNs, burn 16.0 s. NOT a real certified motor.</comments>
+   <data>
+    <eng-data t="0.000000" f="0.000000" m="61000.000000" cg="825.000000"/>
+    <eng-data t="0.300000" f="8768.657990" m="59968.750000" cg="825.000000"/>
+    <eng-data t="4.000000" f="8593.284831" m="47250.000000" cg="825.000000"/>
+    <eng-data t="12.000000" f="7716.419031" m="19750.000000" cg="825.000000"/>
+    <eng-data t="15.550000" f="7190.299552" m="7546.875000" cg="825.000000"/>
+    <eng-data t="16.000000" f="0.000000" m="6000.000000" cg="825.000000"/>
+   </data>
+  </engine>
+ </engine-list>
+</engine-database>
