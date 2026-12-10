@@ -165,8 +165,8 @@ def _uuid():
     return str(uuid.uuid4())
 
 
-def material(density, name="Carbon fiber (CFRP)", mtype="bulk"):
-    return f'<material type="{mtype}" density="{density}" shearModulus="0.0" group="Custom">{name}</material>'
+def material(density, name="Carbon fiber (CFRP)", mtype="bulk", tag="material"):
+    return f'<{tag} type="{mtype}" density="{density}" shearModulus="0.0" group="Custom">{name}</{tag}>'
 
 
 _DS = float(os.environ.get("DENS_SCALE", "1.0"))
@@ -188,7 +188,7 @@ def masscomp(name, mass, top, mtype="payload"):
     return (f"{head('masscomponent', name)}"
             f'<axialoffset method="top">{top}</axialoffset>\n'
             f'<position type="top">{top}</position>\n'
-            f"<mass>{mass}</mass>\n<length>0.05</length>\n"
+            f"<mass>{mass}</mass>\n"
             f'<radialposition>0.0</radialposition>\n<radialdirection>0.0</radialdirection>\n'
             f"<masscomponenttype>{mtype}</masscomponenttype>\n"
             f"<packedlength>0.05</packedlength>\n<packedradius>0.03</packedradius>\n"
@@ -215,7 +215,7 @@ def parachute(name, diameter, deploy_event, deploy_alt, top, lines=6, line_len=1
             f"<deploydelay>0.0</deploydelay>\n{dep_cfg}"
             f"<diameter>{diameter}</diameter>\n<linecount>{lines}</linecount>\n"
             f"<linelength>{line_len}</linelength>\n"
-            f'{material(0.0016, "Nylon Paracord, 110 lb, 1/16 in. dia.", "line")}\n'
+            f'{material(0.0016, "Nylon Paracord, 110 lb, 1/16 in. dia.", "line", tag="linematerial")}\n'
             f"</parachute>\n")
 
 
@@ -398,7 +398,7 @@ Sustainer ignites 18 s after booster burnout (~11 km, subsonic). Design study on
     </subcomponents>
   </rocket>
   <simulations>
-    <simulation status="OUTDATED">
+    <simulation status="outdated">
       <name>Karman ascent</name>
       <simulator>RK4Simulator</simulator>
       <calculator>BarrowmanCalculator</calculator>
