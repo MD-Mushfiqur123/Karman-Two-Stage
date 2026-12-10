@@ -1,0 +1,15 @@
+<engine-database>
+ <engine-list>
+  <engine mfg="Karmann Rocketry" code="P6300-P" Type="reloadable" dia="138.0" len="1600.0" initWt="28000.0" propWt="25000.0" delays="1000" auto-calc-mass="0" auto-calc-cg="0">
+   <comments>Custom solid motor design study for Karman-line two-stage sounding rocket. Isp 240 s, total impulse 58.8 kNs, burn 9.4 s. NOT a real certified motor.</comments>
+   <data>
+    <eng-data t="0.000000" f="0.000000" m="28000.000000" cg="800.000000"/>
+    <eng-data t="0.300000" f="7066.264355" m="27200.000000" cg="800.000000"/>
+    <eng-data t="2.343750" f="6924.939068" m="21750.000000" cg="800.000000"/>
+    <eng-data t="7.031250" f="6218.312632" m="9250.000000" cg="800.000000"/>
+    <eng-data t="8.925000" f="5794.336771" m="4200.000000" cg="800.000000"/>
+    <eng-data t="9.375000" f="0.000000" m="3000.000000" cg="800.000000"/>
+   </data>
+  </engine>
+ </engine-list>
+</engine-database>

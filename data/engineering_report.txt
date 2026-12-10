@@ -1,0 +1,45 @@
+==========================================================================
+ENGINEERING REPORT - Karman Two-Stage Sounding Rocket
+(all trajectory data: OpenRocket 24.12 engine, data/or_profile.csv)
+==========================================================================
+
+1) DYNAMIC PRESSURE (max-Q)
+   Booster  : q=  108.4 kPa @   5075 m, v=   545 m/s (M1.73)
+   Sustainer: q=  167.2 kPa @  17021 m, v=  1541 m/s (M5.19)
+   MAX-Q    : Sustainer 167.2 kPa  (compare: LEO launchers ~30-35 kPa)
+
+   Structural axial buckling (NASA SP-8007, ko=0.605, E=60 GPa):
+   Sustainer body (0.152 m)   sig_cr=   955 MPa  Pcr=   912 kN  load~  8.7 kN  SF=105.3 OK
+   Booster body (0.203 m)     sig_cr=  1252 MPa  Pcr=  2794 kN  load~  8.7 kN  SF=322.6 OK
+   Interstage                 sig_cr=  1252 MPa  Pcr=  2794 kN  load~  8.7 kN  SF=322.6 OK
+
+2) AEROTHERMAL HEATING (Sutton-Graves, NASA TR R-356)
+   Peak stagnation: 109.3 W/cm^2 @ 17.3 km, v=1565 m/s (M5.27)
+   Radiative-equilibrium wall temp (eps=0.8): 2216 K = 1943 C
+   nose tip r=2.5 cm -> 154.6 W/cm^2, T_wall~2143 C
+   nose tip r=5.0 cm -> 109.3 W/cm^2, T_wall~1943 C
+   nose tip r=10.0 cm ->  77.3 W/cm^2, T_wall~1759 C
+   >> Carbon/epoxy matrix fails ~300 C: nose tip MUST be graphite/
+      carbon-carbon or ablative (G10 phenolic + graphite tip).
+   >> Descent check: max ballistic descent v (30-104 km) below.
+
+3) DELTA-V BUDGET (Tsiolkovsky, OR mass history)
+   Stage 1: m0= 126.7 -> m1=  71.7 kg, Isp=235 s  -> dv=  1312 m/s
+   Stage 2: m0=  44.9 -> m2=  19.9 kg, Isp=240 s  -> dv=  1916 m/s
+   Total ideal dv = 3227 m/s
+   OR actual velocity @ sustainer burnout = 1568 m/s
+   gravity+drag+steering losses ~ 1659 m/s (51%)
+
+4) FIN FLUTTER (NACA TN 4197 / Martin 1958, G_cf=23 GPa)
+   Booster fins  (t=8 mm): Vf=  662 m/s vs Vmax=  554 m/s  ratio=1.20 OK
+   Sustainer fins(t=8 mm): Vf= 1925 m/s vs Vmax= 1568 m/s  ratio=1.23 OK
+   (ratio>1.10 target; G sensitivity: Vf ~ sqrt(G), verify layup G by test)
+
+5) RECOVERY
+   Apogee 103.3 km; descent time 10.0 min; max ballistic descent v = 969 m/s (30 km, thin air)
+   Drogue deploys at apogee: v=168 m/s but rho=9.5e-07 kg/m^3
+      -> dynamic pressure q = 0.0135 Pa  (BENIGN - Coriolis drift, not descent)
+   Terminal velocities (sea level, Cd=0.8):
+      drogue 0.8 m, 19.9 kg:  28.1 m/s
+      main   3.2 m, 19.9 kg:   7.0 m/s  (OR ground hit: 7.3 m/s)
+      booster drogue 1.0 m, 26.8 kg:  26.2 m/s
