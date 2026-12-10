@@ -375,7 +375,7 @@ def build_ork(motors, digests, configid):
     # ---------------- rocket + document
     mc_name = f"[{m_b['designation']}; {m_s['designation']}]"
     xml = f"""<?xml version='1.0' encoding='utf-8'?>
-<openrocket version="1.11" creator="Karman design study generator">
+<openrocket version="1.10" creator="Karman design study generator">
   <rocket>
     <name>Karman Two-Stage Sounding Rocket</name>
     <id>{_uuid()}</id>
